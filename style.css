@@ -78,3 +78,10 @@ h2 { font-size: 34px; }
 :focus-visible { outline: 3px solid #a8743a; outline-offset: 2px; }
 @media (max-height: 620px) { h2 { font-size: 28px; } .two { grid-auto-rows: minmax(112px, 1fr); } .three { grid-auto-rows: minmax(84px, 1fr); } .chip { min-height: 42px; padding: 4px 14px; } .band { height: 62px; } .in { gap: 8px; } }
 @media (prefers-reduced-motion: reduce) { *, *::after { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; } }
+.under { font-size: 13px; text-align: center; margin: 0; }
+.after b { font-size: 20px; }
+.sorry { font-weight: 700; color: #8a2f22; }
+
+.code { font-weight: 700; }
+.done .under { padding-bottom: 6px; }
+.top .sound { order: 4; display: grid; place-items: center; margin-inline-start: -8px; }
