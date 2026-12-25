@@ -60,8 +60,8 @@
   }
 
   const pages = [
-    () => { const s = el('section', { className: 'sheet cover' }, el('div', { className: 'pic' }, img('cover-cream')),
-      el('header', {}, el('h1', {}, 'شناسنامهٔ پوست'), el('p', {}, 'شادی بیوتی • فقط عکس‌ها را لمس کن')),
+    () => { const s = el('section', { className: 'sheet cover' }, el('header', {}, el('h1', {}, 'شناسنامهٔ پوست'), el('p', {}, 'شادی بیوتی • فقط عکس‌ها را لمس کن')),
+      el('div', { className: 'faces' }, img('cover-1'), img('cover-2'), img('cover-3')),
       el('div', { className: 'foot' }, el('button', { type: 'button', className: 'go', onclick: () => { play(); go(1); } }, 'دفترچه‌ام را باز کن'))); return s; },
     () => page('چند سالته؟', '', img('age', 'photo'), el('div', { className: 'chips' }, ...AGE.map((t) => { const b = chip(t); b.style.flex = '1 1 40%'; press(b, a.age === t); b.onclick = () => pick('age', t, b); return b; }))),
     () => page('پوستت کدام است؟', '', el('div', { className: 'tiles two' }, ...TYPES.map(([t, f, d], i) => { const b = tile(t, f, d, i); press(b, a.skin === t); b.onclick = () => pick('skin', t, b); return b; })),

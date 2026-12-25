@@ -48,16 +48,18 @@ h2 { font-size: 34px; }
 .go[disabled] { opacity: .38; box-shadow: none; }
 .link { border: 0; background: none; text-decoration: underline; min-height: 44px; cursor: pointer; color: var(--soft); align-self: center; flex: none; }
 .foot { padding: 6px 32px 14px 16px; display: flex; flex-direction: column; }
-/* cover */
-.cover { background: linear-gradient(#f6efe2, #efe4d3); overflow: visible; }
-.cover .pic { position: absolute; inset: 0; border-radius: 18px 6px 6px 18px; overflow: hidden; }
-.cover .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 48% 60%; animation: breathe 9s ease-in-out infinite alternate; }
-@keyframes breathe { to { transform: scale(1.06); } }
-.cover header { position: relative; text-align: center; padding: min(7vh, 54px) 30px 0 14px; }
-.cover h1 { font-size: min(13.6vw, 62px); white-space: nowrap; }
-.cover p { font-weight: 700; color: #3d4a35; font-size: 17px; }
-.cover .foot { position: relative; margin-top: auto; padding-bottom: 20px; gap: 10px; }
-.cover .go { animation: nudge 2.4s ease-in-out infinite; }
+/* cover: the three faces side by side on black */
+.cover { background: #0a0a09; overflow: visible; }
+.cover header { text-align: center; padding: min(5vh, 38px) 30px 0 14px; }
+.cover h1 { font-size: min(13.6vw, 62px); white-space: nowrap; color: #fbf3e6; }
+.cover p { font-weight: 700; color: #d9cfbd; font-size: min(4.3vw, 17px); }
+.cover .faces { direction: ltr; flex: 1; min-height: 0; max-height: 470px; margin: auto 0; padding: 16px 30px 16px 14px; display: flex; gap: 6px; }
+.cover .faces img { flex: 1; min-width: 0; height: 100%; object-fit: cover; animation: pop .7s backwards; }
+.cover .faces img:nth-child(1) { object-position: 24% 50%; }
+.cover .faces img:nth-child(2) { object-position: 48% 50%; animation-delay: .18s; }
+.cover .faces img:nth-child(3) { object-position: 38% 50%; animation-delay: .36s; }
+.cover .foot { padding-bottom: 20px; gap: 10px; }
+.cover .go { animation: nudge 2.4s ease-in-out infinite; background: #fbf3e6; color: #2b1d14; }
 @keyframes nudge { 50% { transform: scale(1.035); } }
 /* name */
 .name { width: 100%; border: 0; border-bottom: 3px solid var(--sage); background: none; text-align: center; font: 700 40px/1.4 Markazi, Vazirmatn, serif; padding: 4px; border-radius: 0; outline-offset: 4px; }
