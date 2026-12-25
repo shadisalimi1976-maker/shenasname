@@ -3,7 +3,7 @@
 (() => {
   const DM = 'https://ig.me/m/shadibeautyy';
   const NONE = 'هیچ‌کدام';
-  const a = { skin: '', worry: [], sens: [], have: [], am: [], pm: [], care: '', name: '', keep: false };
+  const a = { skin: '', worry: [], sens: [], have: [], am: [], pm: [], age: '', state: [], name: '', keep: false };
   const book = document.getElementById('book');
   const TYPES = [['چرب', 'oily', 'زود برق می‌زند'], ['خشک', 'dry', 'بعد از شستن می‌کشد'], ['مختلط', 'mixed', 'فقط پیشانی و بینی چرب است'], ['معمولی', 'normal', 'نه چرب، نه خشک']];
   const WORRY = [['لک', 'spot'], ['جوش', 'acne'], ['خشکی', 'flaky'], ['چروک', 'wrinkle'], ['منفذ باز', 'pore'], ['زیر چشم', 'eye'], ['قرمزی', 'red'], ['شلی پوست', 'loose'], ['کدری', 'dull']];
@@ -11,6 +11,8 @@
   const HAVE = ['شوینده', 'تونر', 'سرم', 'کرم مرطوب‌کننده', 'ضدآفتاب', 'دور چشم', NONE];
   const AM = ['فقط آب', 'شوینده', 'سرم', 'کرم', 'ضدآفتاب', 'هیچی'];
   const PM = ['فقط آب', 'شوینده', 'سرم', 'کرم', 'هیچی'];
+  const AGE = ['زیر ۱۸ سال', '۱۸ تا ۲۵ سال', '۲۶ تا ۳۵ سال', '۳۶ تا ۴۵ سال', '۴۶ تا ۵۵ سال', 'بالای ۵۵ سال'];
+  const STATE = ['باردارم', 'شیر می‌دهم', 'یائسه شده‌ام', 'داروی پوستی می‌گیرم', NONE];
   const ALONE = [NONE, 'نمی‌دانم', 'هیچی'];
 
   const el = (tag, props = {}, ...kids) => {
@@ -47,6 +49,7 @@
     () => { const s = el('section', { className: 'sheet cover' }, el('div', { className: 'pic' }, img('cover-cream')),
       el('header', {}, el('h1', {}, 'شناسنامهٔ پوست'), el('p', {}, 'شادی بیوتی • فقط عکس‌ها را لمس کن')),
       el('div', { className: 'foot' }, el('button', { type: 'button', className: 'go', onclick: () => go(1) }, 'دفترچه‌ام را باز کن'))); return s; },
+    () => page('چند سالته؟', '', img('age', 'photo'), el('div', { className: 'chips' }, ...AGE.map((t) => { const b = chip(t); b.style.flex = '1 1 40%'; press(b, a.age === t); b.onclick = () => pick('age', t, b); return b; }))),
     () => page('پوستت کدام است؟', '', el('div', { className: 'tiles two' }, ...TYPES.map(([t, f, d], i) => { const b = tile(t, f, d, i); press(b, a.skin === t); b.onclick = () => pick('skin', t, b); return b; })),
       el('button', { type: 'button', className: 'link', onclick: () => { a.skin = 'نمی‌دانم'; go(1); } }, 'نمی‌دانم، شادی بگوید')),
     () => { const n = next('ورق بزن', () => a.worry.length > 0); return page('چه چیزی اذیتت می‌کند؟', 'تا ۳ تا را لمس کن', el('div', { className: 'tiles three' }, ...many('worry', WORRY, ([t, f], i) => tile(t, f, '', i), 3, () => n.sync())), n); },
@@ -54,8 +57,7 @@
     () => { const n = next('ورق بزن', () => a.have.length > 0); return page('الان چه چیزهایی داری؟', '', img('shelf', 'photo'), el('div', { className: 'chips' }, ...many('have', HAVE, chip, 0, () => n.sync())), n); },
     () => { const n = next('ورق بزن', () => a.am.length > 0 && a.pm.length > 0); const band = (f, t) => el('div', { className: 'band' }, img(f), el('b', {}, t));
       return page('به صورتت چه می‌زنی؟', '', band('sun', 'صبح'), el('div', { className: 'chips' }, ...many('am', AM, chip, 0, () => n.sync())), band('moon', 'شب'), el('div', { className: 'chips' }, ...many('pm', PM, chip, 0, () => n.sync())), n); },
-    () => page('یکی از این‌ها هستی؟', '', img('wash', 'photo'), el('p', {}, 'باردار، شیرده، زیر ۱۸ سال، یا داروی پوستی می‌گیری. توضیح لازم نیست.'),
-      el('div', { className: 'chips' }, ...[['بله', 'بله'], ['نه', 'نه']].map(([t, v]) => { const b = chip(t); b.style.flex = '1'; press(b, a.care === v); b.onclick = () => pick('care', v, b); return b; }))),
+    () => { const n = next('ورق بزن', () => a.state.length > 0); return page('الان کدام هستی؟', 'برای انتخاب محصول امن لازم است', img('wash', 'photo'), el('div', { className: 'chips' }, ...many('state', STATE, chip, 0, () => n.sync())), n); },
     () => { const n = next('دفترچه‌ام را ببینم', () => a.name.trim().length > 0);
       const i = el('input', { className: 'name', maxLength: 40, value: a.name, autocomplete: 'given-name', enterKeyHint: 'done', placeholder: 'اسمت' }); i.setAttribute('aria-label', 'اسم تو');
       i.oninput = () => { a.name = i.value; n.sync(); }; i.onkeydown = (e) => { if (e.key === 'Enter' && !n.disabled) { i.blur(); go(1); } };
@@ -86,10 +88,10 @@
   const list = (x) => x.join('، ');
   /** The same numbers that the app's "paste the answer" box reads. */
   const message = () => ['شناسنامهٔ پوست من 🌸', `۱. اسم: ${a.name.trim().replace(/\s+/g, ' ')}`, `۲. نوع پوست: ${a.skin}`, `۳. مشکل اصلی: ${list(a.worry)}`, `۴. حساسیت: ${list(a.sens)}`, `۵. محصول‌هایم: ${list(a.have)}`,
-    `۶. صبح: ${list(a.am)}؛ شب: ${list(a.pm)}`, `۷. بارداری، شیردهی، دارو یا زیر ۱۸ سال: ${a.care}`, `۸. نگه داشتن شناسنامه: ${a.keep ? 'بله' : 'نه'}`].join('\n');
+    `۶. صبح: ${list(a.am)}؛ شب: ${list(a.pm)}`, `۷. سن و وضعیت: ${a.age}؛ ${list(a.state)}`, `۸. نگه داشتن شناسنامه: ${a.keep ? 'بله' : 'نه'}`].join('\n');
 
   function finished() {
-    const rows = [['نوع پوست', a.skin], ['مشکل اصلی', list(a.worry)], ['حساسیت', list(a.sens)], ['محصول‌ها', list(a.have)], ['صبح', list(a.am)], ['شب', list(a.pm)]];
+    const rows = [['سن', a.age], ['وضعیت', list(a.state)], ['نوع پوست', a.skin], ['مشکل اصلی', list(a.worry)], ['حساسیت', list(a.sens)], ['محصول‌ها', list(a.have)], ['صبح', list(a.am)], ['شب', list(a.pm)]];
     const dl = el('dl', {}, ...rows.map(([t, v], i) => { const r = el('div', {}, el('dt', {}, t), el('dd', {}, v)); r.style.animationDelay = 400 + i * 160 + 'ms'; return r; }));
     const mine = el('div', { className: 'mine' }, ...WORRY.filter(([t]) => a.worry.includes(t)).map(([, f], i) => { const m = img(f); m.style.animationDelay = i * 120 + 'ms'; return m; }));
     const slot = el('div', {});
@@ -109,5 +111,5 @@
   }
   book.append(pages[0]());
   // Fetch the photos while the cover is being read, so pages turn without a wait.
-  window.addEventListener('load', () => [...TYPES.map((t) => t[1]), ...WORRY.map((t) => t[1]), 'drop', 'shelf', 'sun', 'moon', 'wash', 'care'].forEach((f) => { new Image().src = f + '.jpg'; }));
+  window.addEventListener('load', () => [...TYPES.map((t) => t[1]), ...WORRY.map((t) => t[1]), 'age', 'drop', 'shelf', 'sun', 'moon', 'wash', 'care'].forEach((f) => { new Image().src = f + '.jpg'; }));
 })();
