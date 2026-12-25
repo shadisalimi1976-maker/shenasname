@@ -44,7 +44,7 @@
   const next = (label, ready) => { const b = el('button', { type: 'button', className: 'go', onclick: () => go(1) }, label); b.disabled = !ready(); b.sync = () => { b.disabled = !ready(); }; return b; };
 
   const pages = [
-    () => { const s = el('section', { className: 'sheet cover' }, el('div', { className: 'pic' }, img('cover')),
+    () => { const s = el('section', { className: 'sheet cover' }, el('div', { className: 'pic' }, img('cover-cream')),
       el('header', {}, el('h1', {}, 'شناسنامهٔ پوست'), el('p', {}, 'شادی بیوتی • فقط عکس‌ها را لمس کن')),
       el('div', { className: 'foot' }, el('button', { type: 'button', className: 'go', onclick: () => go(1) }, 'دفترچه‌ام را باز کن'))); return s; },
     () => page('پوستت کدام است؟', '', el('div', { className: 'tiles two' }, ...TYPES.map(([t, f, d], i) => { const b = tile(t, f, d, i); press(b, a.skin === t); b.onclick = () => pick('skin', t, b); return b; })),
