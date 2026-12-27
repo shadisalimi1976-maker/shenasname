@@ -3,6 +3,10 @@
 (() => {
   const DM = 'https://ig.me/m/shadibeautyy';
   const SAVE = document.documentElement.dataset.save || '';
+  const GOOGLE = /^https?:/.test(SAVE);
+  const ID = Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, '0')).join('');
+  /** Answers of somebody under 18 are never stored: they copy them into the direct message. */
+  const stores = () => SAVE && a.age !== 'زیر ۱۸ سال';
   const NONE = 'هیچ‌کدام';
   const a = { skin: '', worry: [], sens: [], have: [], am: [], pm: [], age: '', state: [], name: '', keep: false };
   const book = document.getElementById('book');
@@ -76,7 +80,7 @@
       const i = el('input', { className: 'name', maxLength: 40, value: a.name, autocomplete: 'given-name', enterKeyHint: 'done', placeholder: 'اسمت' }); i.setAttribute('aria-label', 'اسم تو');
       i.oninput = () => { a.name = i.value; n.sync(); }; i.onkeydown = (e) => { if (e.key === 'Enter' && !n.disabled) { i.blur(); go(1); } };
       const k = el('input', { type: 'checkbox', checked: a.keep, onchange: () => { a.keep = k.checked; } });
-      return page('این دفترچه به نام کیست؟', '', img('care', 'photo'), i, ...(SAVE ? [] : [el('label', { className: 'keep' }, k, el('span', {}, 'شادی این شناسنامه را برای مشاوره‌های بعدی من نگه دارد.'))]), n); },
+      return page('این دفترچه به نام کیست؟', '', img('care', 'photo'), i, ...(stores() ? [] : [el('label', { className: 'keep' }, k, el('span', {}, 'شادی این شناسنامه را برای مشاوره‌های بعدی من نگه دارد.'))]), n); },
     finished,
   ];
   const LAST = pages.length - 1;
@@ -103,7 +107,7 @@
   /** The booklet's number, or 0 when it did not arrive. */
   async function save() {
     try {
-      const r = await fetch(SAVE, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: a.name.trim(), age: a.age, state: a.state, skin: a.skin, worry: a.worry, sens: a.sens, have: a.have, am: a.am, pm: a.pm, agreed: true }) });
+      const r = await fetch(SAVE, { method: 'POST', headers: { 'content-type': GOOGLE ? 'text/plain;charset=utf-8' : 'application/json' }, body: JSON.stringify({ ...(GOOGLE ? { id: ID } : {}), name: a.name.trim(), age: a.age, state: a.state, skin: a.skin, worry: a.worry, sens: a.sens, have: a.have, am: a.am, pm: a.pm, agreed: true }) });
       if (r.ok) return (await r.json()).code || 0;
     } catch { /* no connection */ }
     return 0;
@@ -132,18 +136,18 @@
       foot.replaceChildren(dm(DM, 'باز کردن دایرکت')); show();
     };
     const send = el('button', { type: 'button', className: 'go', onclick: async () => {
-      if (!SAVE) return copy();
+      if (!stores()) return copy();
       send.disabled = true; send.textContent = 'در حال فرستادن…';
       const code = await save();
       if (!code) {
         send.disabled = false; send.textContent = 'دوباره بفرست';
-        slot.replaceChildren(el('p', { className: 'sorry', role: 'alert' }, 'نرسید. اینترنتت را نگاه کن و دوباره بزن.')); show(); return;
+        slot.replaceChildren(el('p', { className: 'sorry', role: 'alert' }, 'نرسید. دوباره بزن. اگر باز هم نشد، «نمی‌خواهم ذخیره شود» را بزن و متن را در دایرکت بفرست.')); show(); return;
       }
       document.querySelector('.top button')?.remove();
-      slot.replaceChildren(el('div', { className: 'after', role: 'status' }, el('b', {}, 'رسید 🌸'), el('p', {}, 'حالا دکمهٔ پایین را بزن و به دایرکت برگرد. جوابت همان‌جا می‌آید.'), el('p', { className: 'code' }, `شمارهٔ شناسنامه: ${fa(code)}`)));
+      slot.replaceChildren(el('div', { className: 'after', role: 'status' }, el('b', {}, 'رسید 🌸'), el('p', {}, GOOGLE ? 'حالا به دایرکت برگرد و فقط این شماره را بفرست:' : 'حالا دکمهٔ پایین را بزن و به دایرکت برگرد. جوابت همان‌جا می‌آید.'), el('p', { className: 'code' }, GOOGLE ? fa(code) : `شمارهٔ شناسنامه: ${fa(code)}`)));
       foot.replaceChildren(dm(`${DM}?ref=shenasname--${code}`, 'برگشت به دایرکت شادی')); show();
-    } }, SAVE ? 'قبول دارم، بفرست' : 'برای شادی بفرست');
-    if (SAVE) foot.append(el('p', { className: 'under' }, 'با این دکمه، جواب‌هایت از جمله سن و بارداری ذخیره می‌شود. فقط شادی و همکارانش آن را می‌بینند.'), send, el('button', { type: 'button', className: 'link', onclick: copy }, 'نمی‌خواهم ذخیره شود'));
+    } }, stores() ? 'قبول دارم، بفرست' : 'برای شادی بفرست');
+    if (stores()) foot.append(el('p', { className: 'under' }, 'با این دکمه، جواب‌هایت از جمله سن و بارداری ذخیره می‌شود. فقط شادی و همکارانش آن را می‌بینند.'), send, el('button', { type: 'button', className: 'link', onclick: copy }, 'نمی‌خواهم ذخیره شود'));
     else foot.append(send);
     return el('section', { className: 'sheet done' }, el('div', { className: 'top' }, el('div', { className: 'dots' }), el('button', { type: 'button', onclick: () => go(-1) }, 'قبلی'), sound()),
       el('div', { className: 'in' }, el('h2', {}, `شناسنامهٔ پوست ${a.name.trim()}`), mine, dl, el('div', { className: 'stamp' }, 'آمادهٔ مشاوره'), slot), foot);

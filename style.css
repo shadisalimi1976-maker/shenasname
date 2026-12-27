@@ -87,3 +87,5 @@ h2 { font-size: 34px; }
 .code { font-weight: 700; }
 .done .under { padding-bottom: 6px; }
 .top .sound { order: 4; display: grid; place-items: center; margin-inline-start: -8px; }
+
+.code { font-size: 30px; letter-spacing: 4px; margin: 0; }
